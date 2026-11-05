@@ -19,7 +19,7 @@ import Link from "next/link";
 import { AlertIcon, CheckIcon, EyeIcon, EyeOffIcon, InfoIcon, SpinnerIcon } from "./icons";
 import { BrandMark } from "@/components/brand";
 import zbotMascot from "@/components/zbot-mascota.webp";
-import zentekLogo from "@/components/zentek-logo-oscuro.webp";
+import zentekLogo from "@/components/zentek-logo-color.webp";
 
 function cx(...parts: (string | false | null | undefined)[]): string {
   return parts.filter(Boolean).join(" ");
@@ -251,7 +251,7 @@ export function AuthShell({
       {/* Brand panel (Zentek360's colours, logo and mascot): large screens only. The words here
           repeat what the form says, so nothing is lost on a phone. */}
       <aside
-        className="relative hidden overflow-hidden bg-[linear-gradient(160deg,var(--color-flame)_0%,var(--color-accent)_48%,var(--color-brand)_100%)] p-12 text-white lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-col lg:self-start xl:p-16"
+        className="relative hidden overflow-hidden bg-[linear-gradient(160deg,var(--color-flame)_0%,var(--color-accent)_48%,var(--color-brand)_100%)] px-12 pt-12 text-white lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-col lg:self-start xl:px-16 xl:pt-16"
       >
         {/* The slanted bars of the logo's «Z», as a quiet backdrop. */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
@@ -269,19 +269,20 @@ export function AuthShell({
           </p>
         </div>
 
-        <div className="relative flex flex-1 items-end justify-center pt-6">
+        <div className="relative z-10 -mb-10 flex flex-1 items-end justify-center pt-6">
           <Image
             src={zbotMascot}
             alt="Z-BOT, la mascota de Zentek360, con el pulgar arriba"
             priority
             unoptimized
-            className="auth-float h-[min(54vh,600px)] w-auto drop-shadow-[0_30px_40px_rgba(0,0,0,0.45)]"
+            className="auth-float h-[min(54vh,600px)] w-auto drop-shadow-[0_22px_26px_rgba(0,0,0,0.28)]"
           />
         </div>
 
-        <div className="relative mt-8 flex items-center gap-3 text-sm text-white/80">
-          <span>Una solución de</span>
-          <Image src={zentekLogo} alt="Zentek360" unoptimized className="h-9 w-auto" />
+        {/* A white base with a rounded crest: the mascot stands on it, the full-colour logo sits in it. */}
+        <div className="relative -mx-12 flex flex-col items-center gap-2 rounded-t-[2.5rem] bg-white px-8 pb-8 pt-14 shadow-[0_-18px_40px_rgba(0,0,0,0.18)] xl:-mx-16">
+          <span className="text-xs font-medium uppercase tracking-[0.18em] text-ink-soft">Una solución de</span>
+          <Image src={zentekLogo} alt="Zentek360" unoptimized className="h-11 w-auto" />
         </div>
       </aside>
 
