@@ -104,6 +104,7 @@ export default function RegisterPage() {
       <AuthShell
         title="Revisa tu correo"
         subtitle={`Enviamos un enlace de confirmación a ${done}.`}
+        botSays={{ text: "¡Listo! Revisa tu correo para activar tu prueba.", tone: "ok" }}
         footer={
           <Link href="/login" className="font-semibold text-accent hover:underline">
             Ir a entrar
@@ -122,6 +123,14 @@ export default function RegisterPage() {
     <AuthShell
       title="Crea tu cuenta"
       subtitle="14 días de prueba. Sin tarjeta de crédito."
+      greeting="¡Hola! Soy Z-BOT. Creemos tu cuenta, toma un minuto."
+      botSays={
+        failure
+          ? { text: failure, tone: "error" }
+          : Object.values(errors).find(Boolean)
+            ? { text: String(Object.values(errors).find(Boolean)), tone: "error" }
+            : null
+      }
       footer={
         <>
           ¿Ya tienes cuenta?{" "}

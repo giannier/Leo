@@ -20,6 +20,7 @@ function LoginForm() {
   const [unverified, setUnverified] = useState(false);
   const [resent, setResent] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [welcome, setWelcome] = useState(false);
 
   // Set by the verification page, so somebody who just confirmed their
   // address arrives here knowing it worked rather than wondering.
@@ -32,6 +33,11 @@ function LoginForm() {
     setBusy(true);
     try {
       await signIn({ email, password });
+      // The mascot cheers for a moment before the panel opens (not for people who want less motion).
+      setWelcome(true);
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        await new Promise((resolve) => setTimeout(resolve, 900));
+      }
       router.replace("/");
     } catch (caught) {
       // An unverified address is not a failed login - the password was right.
@@ -62,6 +68,16 @@ function LoginForm() {
     <AuthShell
       title="Entra a tu cuenta"
       subtitle="Administra tu agente de WhatsApp."
+      greeting="¡Hola de nuevo! Soy Z-BOT. Entra y sigamos vendiendo."
+      botSays={
+        welcome
+          ? { text: "¡Bienvenido de vuelta!", tone: "ok" }
+          : error
+            ? { text: error, tone: "error" }
+            : unverified
+              ? { text: "Falta confirmar tu correo. Revisa tu bandeja.", tone: "warn" }
+              : null
+      }
       footer={
         <>
           ¿Todavía no tienes cuenta?{" "}

@@ -18,7 +18,7 @@ import Link from "next/link";
 
 import { AlertIcon, CheckIcon, EyeIcon, EyeOffIcon, InfoIcon, SpinnerIcon } from "./icons";
 import { BrandMark } from "@/components/brand";
-import zbotMascot from "@/components/zbot-mascota.webp";
+import { BotBubble, ZBot, useBotBrain, type BotSays } from "@/components/zbot-bot";
 import zentekLogo from "@/components/zentek-logo-color.webp";
 
 function cx(...parts: (string | false | null | undefined)[]): string {
@@ -235,30 +235,49 @@ export function Card({
 
 /* ------------------------------------------------------- Auth page shell */
 
+const BRAND_GRADIENT =
+  "bg-[linear-gradient(160deg,var(--color-flame)_0%,var(--color-accent)_48%,var(--color-brand)_100%)]";
+
+/** The slanted bars of the logo's «Z», as a quiet backdrop. */
+function Bars() {
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+      <div className="absolute -left-24 top-[18%] h-24 w-[70%] -skew-x-[28deg] rounded-3xl bg-white/10" />
+      <div className="absolute -right-16 top-[38%] h-24 w-[62%] -skew-x-[28deg] rounded-3xl bg-white/[0.07]" />
+      <div className="absolute -left-10 bottom-[16%] h-24 w-[55%] -skew-x-[28deg] rounded-3xl bg-white/[0.06]" />
+    </div>
+  );
+}
+
 export function AuthShell({
   title,
   subtitle,
   children,
   footer,
+  botSays,
+  greeting = "¡Hola! Soy Z-BOT, tu vendedor con inteligencia artificial.",
 }: {
   title: string;
   subtitle?: string;
   children: React.ReactNode;
   footer?: React.ReactNode;
+  /** What the mascot says aloud (an error, a welcome). While there is one it is the mascot's mood too. */
+  botSays?: BotSays;
+  /** What it says when the page opens. */
+  greeting?: string;
 }) {
+  const brain = useBotBrain({ says: botSays, greeting });
+
   return (
     <main className="grid min-h-dvh grid-cols-1 bg-surface lg:grid-cols-2">
-      {/* Brand panel (Zentek360's colours, logo and mascot): large screens only. The words here
-          repeat what the form says, so nothing is lost on a phone. */}
+      {/* Large screens: Zentek360's colours, mascot and logo beside the form. */}
       <aside
-        className="relative hidden overflow-hidden bg-[linear-gradient(160deg,var(--color-flame)_0%,var(--color-accent)_48%,var(--color-brand)_100%)] px-12 pt-12 text-white lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-col lg:self-start xl:px-16 xl:pt-16"
+        className={cx(
+          "relative hidden overflow-hidden px-12 pt-12 text-white lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-col lg:self-start xl:px-16 xl:pt-16",
+          BRAND_GRADIENT,
+        )}
       >
-        {/* The slanted bars of the logo's «Z», as a quiet backdrop. */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <div className="absolute -left-24 top-[18%] h-24 w-[70%] -skew-x-[28deg] rounded-3xl bg-white/10" />
-          <div className="absolute -right-16 top-[38%] h-24 w-[62%] -skew-x-[28deg] rounded-3xl bg-white/[0.07]" />
-          <div className="absolute -left-10 bottom-[16%] h-24 w-[55%] -skew-x-[28deg] rounded-3xl bg-white/[0.06]" />
-        </div>
+        <Bars />
 
         <div className="relative">
           <p className="font-heading text-4xl font-bold leading-tight tracking-tight xl:text-5xl">
@@ -270,13 +289,10 @@ export function AuthShell({
         </div>
 
         <div className="relative z-10 -mb-10 flex flex-1 items-end justify-center pt-6">
-          <Image
-            src={zbotMascot}
-            alt="Z-BOT, la mascota de Zentek360, con el pulgar arriba"
-            priority
-            unoptimized
-            className="auth-float h-[min(54vh,600px)] w-auto drop-shadow-[0_22px_26px_rgba(0,0,0,0.28)]"
-          />
+          <div className="relative -translate-x-[14%]">
+            <ZBot variant="full" brain={brain} className="h-[min(54vh,600px)]" />
+            <BotBubble brain={brain} className="absolute left-[96%] top-[6%] w-44 xl:w-56" />
+          </div>
         </div>
 
         {/* A white base with a rounded crest: the mascot stands on it, the full-colour logo sits in it. */}
@@ -286,19 +302,50 @@ export function AuthShell({
         </div>
       </aside>
 
-      <section className="flex min-w-0 flex-col items-center justify-center px-6 py-10 sm:px-10">
-        <div className="w-full max-w-md">
-          <Link href="/" className="mb-8 block text-center">
-            <BrandMark className="text-3xl text-brand" />
-          </Link>
+      <section className="flex min-w-0 flex-col lg:items-center lg:justify-center" {...brain.formProps}>
+        {/* Phones: the company's logo on top, then the bot's face on the brand colour, peeking over the form. */}
+        <header className="lg:hidden">
+          <div className="flex justify-center bg-white px-6 pb-3 pt-5">
+            <Image src={zentekLogo} alt="Zentek360" unoptimized priority className="h-9 w-auto" />
+          </div>
+          <div className={cx("relative overflow-hidden px-5 pt-6 text-white", BRAND_GRADIENT)}>
+            <Bars />
+            <div className="relative flex items-end gap-2">
+              <ZBot variant="head" brain={brain} className="w-[50%] max-w-[210px] shrink-0" />
+              <div className="grid min-w-0 flex-1 self-center pb-9">
+                <div
+                  className={cx(
+                    "col-start-1 row-start-1 transition-opacity duration-200",
+                    brain.full ? "opacity-0" : "opacity-100",
+                  )}
+                >
+                  <p className="font-heading text-2xl font-bold leading-tight tracking-tight">
+                    Bienvenido a Z-BOT
+                  </p>
+                  <p className="mt-1.5 text-sm font-semibold leading-snug">
+                    Tu vendedor con inteligencia artificial en WhatsApp.
+                  </p>
+                </div>
+                <BotBubble brain={brain} className="relative col-start-1 row-start-1 self-center" />
+              </div>
+            </div>
+          </div>
+        </header>
 
-          <h1 className="font-heading text-2xl font-semibold text-ink">{title}</h1>
-          {subtitle ? <p className="mt-1.5 text-sm text-ink-soft">{subtitle}</p> : null}
-          <div className="mt-6">{children}</div>
+        <div className="relative z-10 -mt-3 w-full flex-1 rounded-t-[2rem] bg-surface px-6 pb-10 pt-8 sm:px-10 lg:mt-0 lg:flex-none lg:rounded-none lg:py-10">
+          <div className="mx-auto w-full max-w-md">
+            <Link href="/" className="mb-8 hidden text-center lg:block">
+              <BrandMark className="text-3xl text-brand" />
+            </Link>
 
-          {footer ? (
-            <div className="mt-6 border-t border-line pt-5 text-center text-sm text-ink-soft">{footer}</div>
-          ) : null}
+            <h1 className="font-heading text-2xl font-semibold text-ink">{title}</h1>
+            {subtitle ? <p className="mt-1.5 text-sm text-ink-soft">{subtitle}</p> : null}
+            <div className="mt-6">{children}</div>
+
+            {footer ? (
+              <div className="mt-6 border-t border-line pt-5 text-center text-sm text-ink-soft">{footer}</div>
+            ) : null}
+          </div>
         </div>
       </section>
     </main>

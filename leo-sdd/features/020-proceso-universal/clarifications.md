@@ -135,3 +135,21 @@ los del logo de zentek360»; ante la pregunta de qué hacer con el panel, eligi�
   Google ni «acceso por correo»: son funciones nuevas (el CLAUDE.md dejó fuera el login con Google) y quedan por decidir.
 **Registrado por:** Claude, por decisión de Giannier. Cambia el nombre con que se presenta el asistente sin nombre propio:
 verificado con la suite sin API; Giannier lo prueba en el modo prueba.
+
+
+## C-07: La mascota Z-BOT cobra vida en las pantallas de acceso, y el celular tiene su propia versión (Giannier, 2026-11-05)
+Giannier: «que salude al ingresar, salga una nube que siga datos incorrectos como si hablara… que en celulares salga la carita del bot
+con las mismas funcionalidades y el logo de la empresa en la parte superior».
+- La imagen de la mascota es la de Zentek360 con su cara pintada borrada de la pantalla; los ojos y la boca se dibujan encima (SVG) en
+  `components/zbot-bot.tsx` y se mueven: parpadea, mira el campo que se escribe, cierra los ojos al escribir la contraseña, saluda al
+  abrir la página, se pone triste con un error y celebra al entrar (900 ms antes de abrir el panel).
+- La nube dice, escribiéndolo, el mismo mensaje que ya muestra el formulario (error de credenciales, correo sin confirmar, primer error
+  del registro, «¡Listo!»). Se pinta con CSS (`content: attr(...)`), no como texto de la página: así un lector de pantalla no lo lee
+  dos veces y las pruebas e2e que buscan ese texto no lo encuentran duplicado. Se calla en cuanto la persona empieza a corregir.
+- Con «reducir movimiento» activado no hay animación: cara fija y el mensaje aparece completo.
+- Celular: arriba el logo de Zentek360 a todo color sobre blanco, debajo la carita del bot sobre el degradado, asomando sobre el
+  formulario; en pantallas grandes sigue el panel izquierdo con el cuerpo completo.
+- **Dependencia nueva:** `framer-motion` 11.18.2 (la sugirió Giannier; sin ella habría que reescribir a mano los resortes y las salidas
+  animadas). Se carga con `LazyMotion` para llevar solo lo necesario. Por ratificar, porque la regla del repositorio pide aprobación
+  explícita para dependencias nuevas.
+**Registrado por:** Claude, por decisión de Giannier.
