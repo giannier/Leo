@@ -281,7 +281,7 @@ export function AuthShell({
 
         <div className="relative mt-8 flex items-center gap-3 text-sm text-white/80">
           <span>Una solución de</span>
-          <Image src={zentekLogo} alt="Zentek360" unoptimized className="h-8 w-auto" />
+          <Image src={zentekLogo} alt="Zentek360" unoptimized className="h-9 w-auto" />
         </div>
       </aside>
 
