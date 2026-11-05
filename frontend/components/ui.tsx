@@ -13,10 +13,13 @@
  */
 
 import { forwardRef, useId, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 
 import { AlertIcon, CheckIcon, EyeIcon, EyeOffIcon, InfoIcon, SpinnerIcon } from "./icons";
 import { BrandMark } from "@/components/brand";
+import zbotMascot from "@/components/zbot-mascota.webp";
+import zentekLogo from "@/components/zentek-logo-oscuro.webp";
 
 function cx(...parts: (string | false | null | undefined)[]): string {
   return parts.filter(Boolean).join(" ");
@@ -244,20 +247,59 @@ export function AuthShell({
   footer?: React.ReactNode;
 }) {
   return (
-    <main className="flex min-h-dvh flex-col items-center justify-center bg-canvas px-4 py-10">
-      <div className="w-full max-w-md">
-        <Link href="/" className="mb-6 block text-center">
-          <BrandMark className="text-2xl text-brand" />
-        </Link>
-
-        <div className="rounded-xl border border-line bg-surface p-6 sm:p-8">
-          <h1 className="font-heading text-xl font-semibold text-ink">{title}</h1>
-          {subtitle ? <p className="mt-1.5 text-sm text-ink-soft">{subtitle}</p> : null}
-          <div className="mt-6">{children}</div>
+    <main className="grid min-h-dvh grid-cols-1 bg-surface lg:grid-cols-2">
+      {/* Brand panel (Zentek360's colours, logo and mascot): large screens only. The words here
+          repeat what the form says, so nothing is lost on a phone. */}
+      <aside
+        className="relative hidden overflow-hidden bg-[linear-gradient(160deg,var(--color-flame)_0%,var(--color-accent)_48%,var(--color-brand)_100%)] p-12 text-white lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-col lg:self-start xl:p-16"
+      >
+        {/* The slanted bars of the logo's «Z», as a quiet backdrop. */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+          <div className="absolute -left-24 top-[18%] h-24 w-[70%] -skew-x-[28deg] rounded-3xl bg-white/10" />
+          <div className="absolute -right-16 top-[38%] h-24 w-[62%] -skew-x-[28deg] rounded-3xl bg-white/[0.07]" />
+          <div className="absolute -left-10 bottom-[16%] h-24 w-[55%] -skew-x-[28deg] rounded-3xl bg-white/[0.06]" />
         </div>
 
-        {footer ? <div className="mt-5 text-center text-sm text-ink-soft">{footer}</div> : null}
-      </div>
+        <div className="relative">
+          <p className="font-heading text-4xl font-bold leading-tight tracking-tight xl:text-5xl">
+            Bienvenido a Z-BOT
+          </p>
+          <p className="mt-3 max-w-md text-xl font-semibold leading-snug text-white">
+            Tu vendedor con inteligencia artificial en WhatsApp.
+          </p>
+        </div>
+
+        <div className="relative flex flex-1 items-end justify-center pt-6">
+          <Image
+            src={zbotMascot}
+            alt="Z-BOT, la mascota de Zentek360, con el pulgar arriba"
+            priority
+            unoptimized
+            className="auth-float h-[min(54vh,600px)] w-auto drop-shadow-[0_30px_40px_rgba(0,0,0,0.45)]"
+          />
+        </div>
+
+        <div className="relative mt-8 flex items-center gap-3 text-sm text-white/80">
+          <span>Una solución de</span>
+          <Image src={zentekLogo} alt="Zentek360" unoptimized className="h-8 w-auto" />
+        </div>
+      </aside>
+
+      <section className="flex min-w-0 flex-col items-center justify-center px-6 py-10 sm:px-10">
+        <div className="w-full max-w-md">
+          <Link href="/" className="mb-8 block text-center">
+            <BrandMark className="text-3xl text-brand" />
+          </Link>
+
+          <h1 className="font-heading text-2xl font-semibold text-ink">{title}</h1>
+          {subtitle ? <p className="mt-1.5 text-sm text-ink-soft">{subtitle}</p> : null}
+          <div className="mt-6">{children}</div>
+
+          {footer ? (
+            <div className="mt-6 border-t border-line pt-5 text-center text-sm text-ink-soft">{footer}</div>
+          ) : null}
+        </div>
+      </section>
     </main>
   );
 }

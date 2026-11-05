@@ -129,5 +129,9 @@ los del logo de zentek360»; ante la pregunta de qué hacer con el panel, eligi�
 - De paso, la Bandeja se desbordaba a lo ancho en celulares (la cuadrícula no fijaba su columna): corregido con `grid-cols-1`.
 - **Ícono:** la «Z» de Zentek360 (archivo que subió Giannier) va junto al nombre en el panel y es el ícono de la pestaña y del
   acceso directo en el celular (`app/icon.png`, `app/apple-icon.png`, `components/brand.tsx`).
+- **Pantallas de acceso** (iniciar sesión, crear cuenta y las dos verificaciones, todas por `AuthShell`): dos columnas como pidió
+  Giannier (2026-11-05, tomando de ejemplo la de Ventor): a la izquierda el panel de marca (degradado naranja a carbón, mascota Z-BOT,
+  «Bienvenido a Z-BOT» y el logo de Zentek360), a la derecha el formulario; en celular solo el formulario. **No se agregó** inicio con
+  Google ni «acceso por correo»: son funciones nuevas (el CLAUDE.md dejó fuera el login con Google) y quedan por decidir.
 **Registrado por:** Claude, por decisión de Giannier. Cambia el nombre con que se presenta el asistente sin nombre propio:
 verificado con la suite sin API; Giannier lo prueba en el modo prueba.
